@@ -18,7 +18,6 @@ BACKBONE = "MMS"
 cuda_index = 2
 DEVICE = f"cuda:{cuda_index}"
 # os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["all_proxy"] = "http://10.201.142.149:7897"
 
 asv_model = EncoderClassifier.from_hparams(
     source="speechbrain/spkrec-ecapa-voxceleb",
@@ -259,18 +258,18 @@ def save_results(results, name):
 if __name__ == "__main__":
     analyzer = UniversalPhonemeAnalyzer(device=DEVICE, feat_model_name=BACKBONE)
 
-    # results = run_poi_specificity_experiment(
-    #     enroll_path="./protocols/zh_famous_enroll.csv",
-    #     test_path="./protocols/zh_famous_test.csv",
-    #     audio_root="/path/to/zh_famous/wav",
-    #     analyzer=analyzer
-    # )
-    # save_results(results, f"results/zh_famous_{BACKBONE}.txt")
+    results = run_poi_specificity_experiment(
+        enroll_path="./protocols/zh_famous_enroll.csv",
+        test_path="./protocols/zh_famous_test.csv",
+        audio_root="./zh_famous/wav",
+        analyzer=analyzer
+    )
+    save_results(results, f"results/zh_famous_{BACKBONE}.txt")
 
     results = run_poi_specificity_experiment(
         enroll_path="./protocols/famous_figures_enroll.csv",
         test_path="./protocols/famous_figures_test.csv",
-        audio_root="/path/to/FamousFigure/wav",
+        audio_root="./FamousFigure/wav",
         analyzer=analyzer
     )
     save_results(results, f"results/famous_figures_{BACKBONE}.txt")
