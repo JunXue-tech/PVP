@@ -101,5 +101,10 @@ After running the experiment, the system generates a POI Specificity Report incl
 ## 🤝 Citation
 If you find this work useful in your research, please consider citing:
 ```bibtex
-coming soon...
+@article{xue2026profiling,
+  title={Profiling the Voice: Speaker-Specific Phoneme Fingerprinting for Speech Deepfake Detection},
+  author={Xue, Jun and Zhang, Tong and Yi, Zhuolin and Huang, Yihuan and Chai, Yi and Zhang, Yiyang and Ren, Yanzhen},
+  journal={arXiv preprint arXiv:2605.17737},
+  year={2026}
+}
 ```
